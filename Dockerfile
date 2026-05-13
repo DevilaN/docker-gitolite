@@ -1,10 +1,8 @@
 FROM alpine:3.23
 
 # Install OpenSSH server and Gitolite
-# Unlock the automatically-created git user
 RUN set -x \
- && apk add --no-cache gitolite openssh \
- && passwd -u git
+ && apk add --no-cache gitolite openssh
 
 # Volume used to store SSH host keys, generated on first run
 VOLUME /etc/ssh/keys

@@ -43,3 +43,40 @@ Finally run your Gitolite container in the background:
         docker run -d --name gitolite -p 22:22 --volumes-from gitolite-data jgiannuzzi/gitolite
 
 You can then add users and repos by following the [official guide](https://github.com/sitaramc/gitolite#adding-users-and-repos).
+
+## Setup with Docker Compose
+
+### 1. Configure environment
+
+Copy the environment template and fill in your values:
+
+        cp .env.dist .env
+
+### 2. Initial Gitolite setup
+
+Run the container once to initialize Gitolite with your SSH key. Replace the `SSH_KEY` value in `.env` with your public key, then run:
+
+        docker compose run --rm gitolite
+
+After setup is complete, remove `SSH_KEY` and `SSH_KEY_NAME` from `.env` (they are only needed on the first run).
+
+### 3. Start the server
+
+        docker compose up -d
+
+### Environment Variables
+
+| Variable | Description | Default |
+|---|---|---|
+| `SSH_PORT` | Host port to map to container port 22 (SSH) | `22` |
+| `SSH_KEY` | SSH public key for initial Gitolite administrator setup | (empty) |
+| `SSH_KEY_NAME` | Name for the SSH key used in Gitolite setup | `admin` |
+
+### Data Directories
+
+The following local directories are used for persistent data (listed in `.gitignore`):
+
+| Directory | Purpose |
+|---|---|
+| `./ssh-keys` | SSH host keys (generated on first run) |
+| `./git-data` | Gitolite data: keys, config, and repositories |

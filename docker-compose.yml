@@ -1,0 +1,14 @@
+services:
+  gitolite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${SSH_PORT:-22}:22"
+    volumes:
+      - ./ssh-keys:/etc/ssh/keys
+      - ./git-data:/var/lib/git
+    environment:
+      - SSH_KEY=${SSH_KEY}
+      - SSH_KEY_NAME=${SSH_KEY_NAME}
+    restart: unless-stopped
