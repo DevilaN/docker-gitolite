@@ -1,5 +1,5 @@
 services:
-  gitolite:
+  server:
     build:
       context: .
       dockerfile: Dockerfile
